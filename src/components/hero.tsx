@@ -1,74 +1,96 @@
-import { ArrowDown } from "lucide-react";
+import {
+  BriefcaseBusiness,
+  Code2,
+  FileText,
+} from "lucide-react";
 
-import { ClimbingWall } from "@/components/climbing-wall";
+import { DotPattern } from "@/components/ui/dot-pattern";
+import { SOCIALS } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
-
-const INTERESTS = [
-  {
-    emoji: "🧗🏽",
-    label: "Rock climber",
-    className:
-      "bg-stone-100 text-stone-700 dark:bg-stone-800/50 dark:text-stone-300",
-  },
-  {
-    emoji: "🌴",
-    label: "San Diego at heart",
-    className: "bg-sky-50 text-sky-700 dark:bg-sky-900/30 dark:text-sky-300",
-  },
-  {
-    emoji: "⚾",
-    label: "Go Padres!",
-    className:
-      "bg-[#FFC425]/20 text-[#2F241D] dark:bg-[#FFC425]/10 dark:text-[#FFC425]",
-  },
-];
 
 export function Hero() {
   return (
     <section
       id="hero"
-      className="relative flex min-h-svh items-center justify-center overflow-hidden px-6 lg:px-12"
+      className="relative isolate min-h-svh overflow-hidden bg-background px-6 text-foreground lg:px-12"
     >
-      <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <div className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-accent/5 blur-3xl" />
-        <div className="absolute right-1/4 bottom-1/4 h-96 w-96 rounded-full bg-blue-500/5 blur-3xl" />
-      </div>
-      <ClimbingWall />
-
-      <div className="mx-auto max-w-5xl space-y-8 py-32 text-center">
-        <p className="text-sm tracking-wide text-muted-foreground lg:text-base">
-          Hey there, I'm Josh Lara 👋🏽
-        </p>
-        <h1 className="text-5xl leading-[1.1] font-semibold tracking-tight text-balance md:text-7xl lg:text-8xl">
-          Software Engineer
-        </h1>
-        <p className="mx-auto max-w-3xl text-lg leading-relaxed text-pretty text-muted-foreground md:text-xl lg:text-2xl">
-          Software Engineer I at Honeywell Aerospace, building applications that
-          leave an impact on today's world.
-        </p>
-        <ul className="flex flex-wrap justify-center gap-2 sm:gap-3">
-          {INTERESTS.map((interest) => (
-            <li
-              key={interest.label}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm transition-[translate] duration-200 hover:-translate-y-0.5",
-                interest.className,
-              )}
-            >
-              <span aria-hidden="true">{interest.emoji}</span>
-              {interest.label}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <a
-        href="#about"
-        aria-label="Scroll to About section"
-        className="absolute right-6 bottom-[max(2rem,env(safe-area-inset-bottom))] z-40 flex h-12 w-12 items-center justify-center rounded-2xl border bg-background/40 text-muted-foreground backdrop-blur-md transition-[color,scale] duration-200 hover:text-foreground active:scale-95 lg:right-12 lg:bottom-10"
-      >
-        <ArrowDown aria-hidden="true" className="h-4 w-4" />
-      </a>
+      <SignalHero />
+      <DotPattern className="z-0 opacity-30" />
     </section>
+  );
+}
+
+function SignalHero() {
+  return (
+    <div className="relative z-10 mx-auto flex min-h-svh max-w-3xl flex-col items-center justify-center py-28 text-center">
+        <div className="relative size-24 rounded-[1.75rem] bg-white p-3 shadow-[0_16px_40px_-20px_rgba(15,23,42,0.5)] ring-1 ring-black/5 dark:bg-white/95">
+          <img
+            src="/favicon.png"
+            alt=""
+            width={64}
+            height={64}
+            className="size-full rounded-[1.15rem]"
+          />
+          <span
+            aria-label="Available for conversations"
+            className="absolute -right-1 -bottom-1 size-3 animate-pulse rounded-full bg-green-500 ring-4 ring-background"
+          />
+        </div>
+
+        <h1 className="mt-8 max-w-2xl text-5xl leading-[1.02] font-semibold tracking-[-0.06em] text-balance sm:text-6xl md:text-7xl">
+          Hi, I&apos;m Josh <span aria-hidden="true">👋</span>
+        </h1>
+        <p className="mt-5 max-w-xl text-xl leading-snug font-medium tracking-[-0.02em] text-muted-foreground sm:text-2xl">
+          I build user-friendly software that makes complex things feel
+          simple.
+        </p>
+
+        <div className="mt-8 inline-flex items-center gap-2 text-sm text-balance">
+          <img
+            src="/honeywell-logo.png"
+            alt=""
+            width={36}
+            height={16}
+            className="h-4 w-auto object-contain"
+          />
+          <span>
+            Software Engineer I at Honeywell Aerospace
+          </span>
+        </div>
+
+        <SocialLinks />
+      </div>
+  );
+}
+
+function SocialLinks() {
+  return (
+    <div className="mt-8 flex flex-wrap justify-center gap-2">
+      {SOCIALS.map((social) => {
+        const Icon =
+          social.label === "LinkedIn"
+            ? BriefcaseBusiness
+            : social.label === "GitHub"
+              ? Code2
+              : FileText;
+
+        return (
+          <a
+            key={social.label}
+            href={social.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${social.label}: ${social.handle} (opens in new tab)`}
+            className={cn(
+              "inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-[border-color,background-color,color,transform] duration-200 active:scale-95",
+              "border-border bg-background/60 text-muted-foreground hover:border-foreground/20 hover:bg-accent hover:text-foreground",
+            )}
+          >
+            <Icon aria-hidden="true" className="size-3.5" />
+            {social.label}
+          </a>
+        );
+      })}
+    </div>
   );
 }
