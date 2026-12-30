@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Moon, Sun } from "lucide-react";
 import { flushSync } from "react-dom";
+import { FiMoon, FiSun } from "react-icons/fi";
 
 import { cn } from "@/lib/utils";
 
@@ -92,9 +92,9 @@ export const AnimatedThemeToggler = ({
       className={cn(className, isDark && "text-foreground")}
     >
       {isDark ? (
-        <Sun className="h-4 w-4" aria-hidden="true" />
+        <FiSun className="h-5 w-5" aria-hidden="true" />
       ) : (
-        <Moon className="h-4 w-4" aria-hidden="true" />
+        <FiMoon className="h-5 w-5" aria-hidden="true" />
       )}
     </button>
   );

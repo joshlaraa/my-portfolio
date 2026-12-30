@@ -1,96 +1,115 @@
-import {
-  BriefcaseBusiness,
-  Code2,
-  FileText,
-} from "lucide-react";
-
-import { DotPattern } from "@/components/ui/dot-pattern";
-import { SOCIALS } from "@/data/portfolio";
 import { cn } from "@/lib/utils";
 
 export function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative isolate min-h-svh overflow-hidden bg-background px-6 text-foreground lg:px-12"
-    >
-      <SignalHero />
-      <DotPattern className="z-0 opacity-30" />
+    <section id="hero" className="scroll-mt-24 py-5 sm:pt-5 sm:pb-10">
+      <div className="flex flex-col items-center justify-center lg:items-start">
+        <h1 className="text-center text-[clamp(3.75rem,6.5vw,7.25rem)] leading-[0.8] font-black tracking-[-0.055em] uppercase lg:text-left">
+          <span className="block">Software</span>
+          <span className="mt-2 block text-muted-foreground">Engineer</span>
+        </h1>
+
+        <p className="mt-7 max-w-2xl text-center text-lg leading-relaxed text-muted-foreground sm:text-xl lg:text-left">
+          I build user-friendly software that makes complex things feel simple.
+        </p>
+
+        <div className="mt-8 grid w-full grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3">
+          <HeroStrength
+            title="Lead"
+            description="I like taking initiative."
+            art="steps"
+          />
+          <HeroStrength
+            title="Collaborate"
+            description="I do my best work with others."
+            art="links"
+          />
+          <HeroStrength
+            title="Execute"
+            description="I turn ideas into outcomes."
+            art="orbit"
+          />
+        </div>
+      </div>
     </section>
   );
 }
 
-function SignalHero() {
+type StrengthArt = "steps" | "links" | "orbit";
+
+function HeroStrength({
+  title,
+  description,
+  art,
+}: {
+  title: string;
+  description: string;
+  art: StrengthArt;
+}) {
   return (
-    <div className="relative z-10 mx-auto flex min-h-svh max-w-3xl flex-col items-center justify-center py-28 text-center">
-        <div className="relative size-24 rounded-[1.75rem] bg-white p-3 shadow-[0_16px_40px_-20px_rgba(15,23,42,0.5)] ring-1 ring-black/5 dark:bg-white/95">
-          <img
-            src="/favicon.png"
-            alt=""
-            width={64}
-            height={64}
-            className="size-full rounded-[1.15rem]"
-          />
-          <span
-            aria-label="Available for conversations"
-            className="absolute -right-1 -bottom-1 size-3 animate-pulse rounded-full bg-green-500 ring-4 ring-background"
-          />
-        </div>
-
-        <h1 className="mt-8 max-w-2xl text-5xl leading-[1.02] font-semibold tracking-[-0.06em] text-balance sm:text-6xl md:text-7xl">
-          Hi, I&apos;m Josh <span aria-hidden="true">👋</span>
-        </h1>
-        <p className="mt-5 max-w-xl text-xl leading-snug font-medium tracking-[-0.02em] text-muted-foreground sm:text-2xl">
-          I build user-friendly software that makes complex things feel
-          simple.
+    <div
+      className={cn(
+        "relative flex flex-col justify-end overflow-hidden rounded-2xl bg-card-foreground/10 p-4 transition-colors duration-200 hover:bg-card-foreground/15 sm:min-h-32 sm:rounded-[1.35rem]",
+        art === "orbit" ? "col-span-2 min-h-28 sm:col-span-1" : "min-h-36",
+      )}
+    >
+      <StatArtwork variant={art} />
+      <div className="relative z-10">
+        <h2 className="text-base leading-tight font-semibold tracking-tight sm:text-lg">
+          {title}
+        </h2>
+        <p
+          className={cn(
+            "mt-1.5 text-xs leading-snug text-muted-foreground sm:text-sm",
+            // Reserve two lines so side-by-side titles line up.
+            art === "orbit" ? "sm:min-h-[2lh]" : "min-h-[2lh]",
+          )}
+        >
+          {description}
         </p>
-
-        <div className="mt-8 inline-flex items-center gap-2 text-sm text-balance">
-          <img
-            src="/honeywell-logo.png"
-            alt=""
-            width={36}
-            height={16}
-            className="h-4 w-auto object-contain"
-          />
-          <span>
-            Software Engineer I at Honeywell Aerospace
-          </span>
-        </div>
-
-        <SocialLinks />
       </div>
+    </div>
   );
 }
 
-function SocialLinks() {
+function StatArtwork({ variant }: { variant: StrengthArt }) {
   return (
-    <div className="mt-8 flex flex-wrap justify-center gap-2">
-      {SOCIALS.map((social) => {
-        const Icon =
-          social.label === "LinkedIn"
-            ? BriefcaseBusiness
-            : social.label === "GitHub"
-              ? Code2
-              : FileText;
-
-        return (
-          <a
-            key={social.label}
-            href={social.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${social.label}: ${social.handle} (opens in new tab)`}
-            className={cn(
-              "inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition-[border-color,background-color,color,transform] duration-200 active:scale-95",
-              "border-border bg-background/60 text-muted-foreground hover:border-foreground/20 hover:bg-accent hover:text-foreground",
-            )}
-          >
-            <Icon aria-hidden="true" className="size-3.5" />
-            {social.label}
-          </a>
-        );
-      })}
-    </div>
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 180 110"
+      preserveAspectRatio="none"
+      className={cn(
+        "pointer-events-none absolute top-0 right-0 aspect-180/110 text-foreground mask-[linear-gradient(to_bottom,#000_20%,transparent_82%)] sm:left-0 sm:aspect-auto sm:h-full sm:w-full",
+        variant === "orbit" ? "h-full" : "w-full",
+      )}
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      opacity="0.11"
+    >
+      {variant === "steps" && (
+        <>
+          <path d="M-8 77h38V61h34V44h35V27h43" />
+          <circle cx="142" cy="27" r="4" fill="currentColor" />
+          <path d="M130 27h25" />
+        </>
+      )}
+      {variant === "links" && (
+        <>
+          <rect x="25" y="24" width="64" height="43" rx="14" />
+          <rect x="91" y="39" width="64" height="43" rx="14" />
+          <path d="M73 46h34" />
+        </>
+      )}
+      {variant === "orbit" && (
+        <>
+          <circle cx="145" cy="12" r="27" />
+          <circle cx="145" cy="12" r="43" />
+          <path d="M94 0c-2 28 14 43 40 47s37 20 34 49" />
+        </>
+      )}
+    </svg>
   );
 }

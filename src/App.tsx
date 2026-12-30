@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router";
 import { Analytics } from "@vercel/analytics/react";
 
-import { DotPattern } from "@/components/ui/dot-pattern";
 import { Home } from "@/pages/home";
 
 const Privacy = lazy(() =>
@@ -36,7 +35,6 @@ function ScrollManager() {
 function App() {
   return (
     <div className="relative min-h-dvh">
-      <DotPattern className="opacity-30" />
       <ScrollManager />
       <Suspense>
         <Routes>
