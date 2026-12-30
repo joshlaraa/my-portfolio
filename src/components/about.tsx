@@ -21,7 +21,7 @@ export function About() {
       <p className="mb-10 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
         I&apos;m a Phoenix-based software engineer at Honeywell Aerospace.
         Before joining full time, I built applications end-to-end at Honeywell
-        and Millennium Health. At CSUSM, I helped raise $160k+ for student
+        and Millennium Health. At California State University San Marcos, I helped raise $160k+ for student
         innovation and led campus organizations.
       </p>
       <div className="space-y-10">

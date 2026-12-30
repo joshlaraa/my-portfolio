@@ -18,9 +18,9 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "SKALE",
-    description: "A community platform for engineering students at CSUSM.",
+    description: "A community platform for engineering students at California State University San Marcos.",
     image: { src: "/skalev2.webp", width: 1600, height: 828 },
-    url: "https://skale-csusm.netlify.app/",
+    url: "https://skale-California State University San Marcos.netlify.app/",
   },
   {
     title: "Project Xplain",
@@ -36,9 +36,9 @@ export const PROJECTS: Project[] = [
   },
   {
     title: "Google Developer Student Club",
-    description: "A software community for students at CSUSM.",
+    description: "A software community for students at California State University San Marcos.",
     image: { src: "/gdsc.webp", width: 1600, height: 906 },
-    url: "https://github.com/csusmGDSC",
+    url: "https://github.com/California State University San MarcosGDSC",
   },
   {
     title: "Melo Music Streaming",
@@ -90,7 +90,7 @@ export const LEADERSHIP: TimelineEntry[] = [
     period: "2024 — 2026",
   },
   {
-    title: "Treasurer",
+    title: "Vice President",
     org: "Society of Hispanic Professional Engineers",
     logo: "/shpe-mark.png",
     logoAppearance: "brand",
