@@ -1,3 +1,5 @@
+import skaleAppIcon from "../../skale-logo/skale-app-icon.png";
+
 export const EMAIL = "joshualara9087@gmail.com";
 
 export interface Project {
@@ -84,7 +86,7 @@ export const LEADERSHIP: TimelineEntry[] = [
   {
     title: "Founder",
     org: "Student Knowledge and Applied Learning in Engineering",
-    logo: "/skale-logo/skale-app-icon.svg",
+    logo: skaleAppIcon,
     period: "2024 — 2026",
   },
   {
