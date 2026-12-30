@@ -20,7 +20,7 @@ export const PROJECTS: Project[] = [
     title: "SKALE",
     description: "A community platform for engineering students at California State University San Marcos.",
     image: { src: "/skalev2.webp", width: 1600, height: 828 },
-    url: "https://skale-California State University San Marcos.netlify.app/",
+    url: "https://skale-csusm.netlify.app/",
   },
   {
     title: "Project Xplain",
@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
     title: "Google Developer Student Club",
     description: "A software community for students at California State University San Marcos.",
     image: { src: "/gdsc.webp", width: 1600, height: 906 },
-    url: "https://github.com/California State University San MarcosGDSC",
+    url: "https://github.com/csusmGDSC",
   },
   {
     title: "Melo Music Streaming",
