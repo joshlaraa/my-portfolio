@@ -211,20 +211,21 @@ export function RecordCrate() {
                 )}
               >
                 {/* The cover and its record share one leaning plane, so the record
-                    slides out of the right side flat, the way the sleeve points.
-                    Every sleeve leans the same, so no cover is ever seen edge-on. */}
+                    slides out of the right side flat, the way the sleeve points. */}
                 {/* Reserves the height of the leaning cover. */}
                 <span className="block aspect-5/2" />
-                <span className="pointer-events-none absolute inset-x-0 bottom-11 block aspect-square origin-bottom transform-[perspective(420px)_rotateX(62deg)] transition-transform duration-500 ease-out group-has-hover:transform-[perspective(420px)_rotateX(58deg)] group-has-focus-visible:transform-[perspective(420px)_rotateX(58deg)]">
+                {/* The lean is drawn flat (a squash, plus a trapezoid cover). WebKit
+                    misdraws 3D transforms while the theme transition runs. */}
+                <span className="pointer-events-none absolute inset-x-0 bottom-11 block aspect-square origin-bottom scale-y-[0.38] transition-[scale] duration-500 ease-out group-has-hover:scale-y-[0.43] group-has-focus-visible:scale-y-[0.43]">
                   <Disc
                     album={item}
-                    className="absolute inset-[2%] ring-2 ring-white/35 transition-[translate,rotate] duration-500 ease-out group-has-hover:translate-x-[34%] group-has-hover:rotate-90 group-has-focus-visible:translate-x-[34%]"
+                    className="absolute inset-[8%] ring-2 ring-white/35 transition-[translate,rotate] duration-500 ease-out group-has-hover:translate-x-[42%] group-has-hover:rotate-90 group-has-focus-visible:translate-x-[42%]"
                   />
                   <img
                     src={item.cover}
                     alt=""
                     draggable={false}
-                    className="relative size-full object-cover"
+                    className="relative size-full object-cover [clip-path:polygon(10%_0,90%_0,100%_100%,0_100%)]"
                   />
                 </span>
                 <button

@@ -1,6 +1,7 @@
 import {
   FiCode,
   FiBriefcase,
+  FiDisc,
   FiFolder,
   FiHome,
   FiMail,
@@ -22,12 +23,13 @@ const NAV_ITEMS = [
   { id: "work", icon: FiFolder, label: "Projects" },
   { id: "experience", icon: FiBriefcase, label: "Experience" },
   { id: "skills", icon: FiCode, label: "Skills" },
+  { id: "music", icon: FiDisc, label: "Rotation" },
   { id: "contact", icon: FiMail, label: "Contact" },
 ] as const;
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
-const dockIconClass = "flex size-11 shrink-0 items-center justify-center";
+const dockIconClass = "flex size-10 shrink-0 items-center justify-center sm:size-11";
 
 const itemClass =
   "relative flex size-full items-center justify-center rounded-2xl text-foreground/85 transition-colors duration-200 hover:bg-card-foreground/10 hover:text-foreground";
@@ -41,7 +43,7 @@ export function Navigation() {
       className="fixed top-3 left-1/2 z-50 flex -translate-x-1/2 justify-center lg:top-1/2 lg:right-4 lg:left-auto lg:translate-x-0 lg:-translate-y-1/2"
     >
       <TooltipProvider>
-        <div className="flex h-14 w-max items-center justify-center gap-x-1 rounded-2xl border border-border/60 bg-card/85 px-2 py-1.5 shadow-sm backdrop-blur-xl lg:h-max lg:w-14 lg:flex-col lg:gap-x-0 lg:gap-y-1.5 lg:px-1.5 lg:py-2">
+        <div className="flex h-14 w-max items-center justify-center rounded-2xl border border-border/60 bg-card/85 px-2 py-1.5 shadow-sm backdrop-blur-xl sm:gap-x-1 lg:h-max lg:w-14 lg:flex-col lg:gap-x-0 lg:gap-y-1.5 lg:px-1.5 lg:py-2">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
 
