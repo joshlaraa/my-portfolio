@@ -13,7 +13,6 @@ const Terms = lazy(() =>
 const NotFound = lazy(() =>
   import("@/pages/not-found").then((m) => ({ default: m.NotFound })),
 );
-
 function ScrollManager() {
   const { pathname } = useLocation();
 
