@@ -5,6 +5,7 @@ import { About } from "@/components/about";
 import { Contact } from "@/components/contact";
 import { ProfileCard } from "@/components/profile-card";
 import { Skills } from "@/components/skills";
+import { RecordCrate } from "@/components/record-crate";
 import { useDocumentTitle } from "@/hooks/use-document-title";
 
 export function Home() {
@@ -20,6 +21,7 @@ export function Home() {
           <Work />
           <About />
           <Skills />
+          <RecordCrate />
           <Contact />
         </div>
       </div>

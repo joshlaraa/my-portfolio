@@ -157,3 +157,81 @@ export const SOCIALS: SocialLink[] = [
     url: "/JoshLaraResume.pdf",
   },
 ];
+
+export interface Album {
+  title: string;
+  artist: string;
+  cover: string;
+  track: string;
+  /** Apple Music 30-second preview. */
+  preview: string;
+  url: string;
+  /** Colors of the sleeve's edge in the stack, picked from the cover. */
+  spine: { background: string; text: string };
+}
+
+export const ALBUMS: Album[] = [
+  {
+    title: "The Last Wun",
+    artist: "Gunna",
+    cover: "/albums/the-last-wun.jpg",
+    spine: { background: "#2f4a4c", text: "#ffffff" },
+    track: "many nights",
+    preview:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/04/4d/d1/044dd19d-a17a-9391-4da1-0308f7e6b374/mzaf_17003047676883616676.plus.aac.p.m4a",
+    url: "https://music.apple.com/us/album/the-last-wun/1831834622",
+  },
+  {
+    title: "ICEMAN",
+    artist: "Drake",
+    cover: "/albums/iceman.jpg",
+    spine: { background: "#d8e8f0", text: "#111113" },
+    track: "Make Them Cry",
+    preview:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/17/6c/29/176c29b4-2bfc-e79a-8e9e-a066d8928f8c/mzaf_1568051961098312212.plus.aac.p.m4a",
+    url: "https://music.apple.com/us/album/iceman/6769649287",
+  },
+  {
+    title: "DINASTÍA",
+    artist: "Peso Pluma & Tito Double P",
+    cover: "/albums/dinastia.jpg",
+    spine: { background: "#4a4a4d", text: "#ffffff" },
+    track: "intro",
+    preview:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/36/3a/36/363a3627-22d2-e885-5be3-af7b42b1e65c/mzaf_2497279983370179619.plus.aac.p.m4a",
+    url: "https://music.apple.com/us/album/dinast%C3%ADa/1861942827",
+  },
+  {
+    title: "ALL ROADS LEAD HOME",
+    artist: "Central Cee",
+    cover: "/albums/all-roads-lead-home.jpg",
+    spine: { background: "#9a5b1e", text: "#ffffff" },
+    track: "ICEMAN FREESTYLE",
+    preview:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/80/f5/1d/80f51d7e-6590-5b08-965e-1523a5d24074/mzaf_12195523703554347440.plus.aac.p.m4a",
+    url: "https://music.apple.com/us/album/all-roads-lead-home/1893138702",
+  },
+  {
+    title: "The Last",
+    artist: "Aventura",
+    cover: "/albums/the-last.jpg",
+    spine: { background: "#1f5147", text: "#ffffff" },
+    track: "Por un Segundo",
+    preview:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2c/02/98/2c0298ad-6efa-3aa1-33fd-18a6305d9bd3/mzaf_15431237568134241620.plus.aac.p.m4a",
+    url: "https://music.apple.com/us/album/the-last/314891159",
+  },
+  {
+    title: "Forever 23",
+    artist: "JayDaYoungan",
+    cover: "/albums/forever-23.jpg",
+    spine: { background: "#1c1c20", text: "#ffffff" },
+    track: "Purge",
+    preview:
+      "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/22/1e/0f221e4e-5db3-e3b0-2c62-2e9f9ec53830/mzaf_18201335506214213760.plus.aac.p.m4a",
+    url: "https://music.apple.com/us/album/forever-23/1442972958",
+  },
+];
+
+// Empty spots shown after the albums, saved for future picks.
+export const OPEN_SLEEVES = 0;
