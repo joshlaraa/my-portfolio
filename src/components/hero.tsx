@@ -1,3 +1,4 @@
+import { StatusBoard } from "@/components/status-board";
 import { cn } from "@/lib/utils";
 
 export function Hero() {
@@ -30,6 +31,8 @@ export function Hero() {
             art="orbit"
           />
         </div>
+
+        <StatusBoard />
       </div>
     </section>
   );
@@ -49,7 +52,7 @@ function HeroStrength({
   return (
     <div
       className={cn(
-        "relative flex flex-col justify-end overflow-hidden rounded-2xl bg-card-foreground/10 p-4 transition-colors duration-200 hover:bg-card-foreground/15 sm:min-h-32 sm:rounded-[1.35rem]",
+        "relative flex flex-col justify-end overflow-hidden rounded-2xl bg-card p-4 transition-colors duration-200 hover:bg-secondary sm:min-h-32 sm:rounded-[1.35rem]",
         art === "orbit" ? "col-span-2 min-h-28 sm:col-span-1" : "min-h-36",
       )}
     >

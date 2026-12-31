@@ -98,6 +98,33 @@ export const LEADERSHIP: TimelineEntry[] = [
   },
 ];
 
+// The status board under the hero cards, by Phoenix time. `until` is the hour the line stops showing.
+// Each line fits 16 characters.
+export const WEEKDAY_STATUS = [
+  { until: 6, text: "ASLEEP" },
+  { until: 7, text: "WAKING UP" },
+  { until: 8, text: "DAILY OATMEAL" },
+  { until: 12, text: "DEEP IN A PR" },
+  { until: 13, text: "CHICKEN AND RICE" },
+  { until: 15, text: "DEEP IN A PR" },
+  { until: 16, text: "OFF THE CLOCK" },
+  { until: 17, text: "AT THE GYM" },
+  { until: 18, text: "DINNER TIME" },
+  { until: 20, text: "VIBE CODING" },
+  { until: 22, text: "BED TIME SOON" },
+  { until: 24, text: "ASLEEP" },
+];
+
+export const WEEKEND_STATUS = [
+  { until: 9, text: "ASLEEP" },
+  { until: 10, text: "WAKING UP" },
+  { until: 13, text: "VIBE CODING" },
+  { until: 16, text: "PLAYING WARZONE" },
+  { until: 19, text: "VIBE CODING" },
+  { until: 22, text: "PLAYING WARZONE" },
+  { until: 24, text: "ASLEEP" },
+];
+
 export const SKILLS = [
   "React",
   "TypeScript",
